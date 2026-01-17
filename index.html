@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赖聪 - 电商产品渲染师作品集</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        dark: '#1F2937',
+                        light: '#F9FAFB',
+                        accent: '#8B5CF6'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'custom': '0 10px 30px -5px rgba(0, 0, 0, 0.1)',
+                        'hover': '0 20px 40px -5px rgba(0, 0, 0, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .text-gradient {
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+                background-image: linear-gradient(to right, #3B82F6, #8B5CF6);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+            }
+            .transition-transform {
+                transition-property: transform;
+                transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+                transition-duration: 300ms;
+            }
+            .scale-on-hover:hover {
+                transform: scale(1.03);
+            }
+            .glass-effect {
+                background: rgba(255, 255, 255, 0.7);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.18);
+            }
+        }
+    </style>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* --- 新增交互样式开始 --- */
+        
+        /* 隐藏桌面端默认鼠标 (提升沉浸感) */
+        @media (min-width: 768px) {
+            body {
+                cursor: none;
+            }
+            a, button, input, textarea {
+                cursor: none;
+            }
+        }
+
+        /* 自定义光标样式 */
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #3B82F6;
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(59, 130, 246, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* 鼠标悬停时的状态增强 */
+        body.hovering .cursor-outline {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(59, 130, 246, 0.1);
+            border-color: transparent;
+        }
+
+        /* 卡片流光扫光效果 */
+        .portfolio-item .relative::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+            transform: skewX(-25deg);
+            transition: 0.5s;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .portfolio-item:hover .relative::before {
+            left: 150%;
+            transition: 0.7s;
+        }
+        /* --- 新增交互样式结束 --- */
+        
+        .portfolio-item {
+            transition: all 0.3s ease;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        .portfolio-overlay {
+            opacity: 0;
+            transition: all 0.3s ease;
+            background: rgba(59, 130, 246, 0.8);
+        }
+        
+        .skill-bar {
+            height: 8px;
+            border-radius: 4px;
+            background: #E5E7EB;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(to right, #3B82F6, #8B5CF6);
+            transition: width 1.5s ease;
+        }
+        
+        .navbar {
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-light text-dark">
+    <nav id="navbar" class="navbar fixed w-full z-50 py-4 px-6 md:px-12">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gradient">赖聪<span class="text-primary">.作品集</span></a>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="font-medium hover:text-primary transition-colors">首页</a>
+                <a href="#portfolio" class="font-medium hover:text-primary transition-colors">作品集</a>
+                <a href="#resume" class="font-medium hover:text-primary transition-colors">简历</a>
+                <a href="#contact" class="font-medium hover:text-primary transition-colors">联系方式</a>
+            </div>
+            
+            <button id="mobile-menu-button" class="md:hidden text-dark focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-white absolute top-full left-0 w-full py-4 px-6 shadow-md">
+            <div class="flex flex-col space-y-4">
+                <a href="#home" class="font-medium hover:text-primary transition-colors">首页</a>
+                <a href="#portfolio" class="font-medium hover:text-primary transition-colors">作品集</a>
+                <a href="#resume" class="font-medium hover:text-primary transition-colors">简历</a>
+                <a href="#contact" class="font-medium hover:text-primary transition-colors">联系方式</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex items-center pt-16 pb-20 px-6 md:px-12 bg-gradient-to-br from-light to-gray-100">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right" data-aos-duration="1000">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+                        <span class="text-dark">你好，我是</span>
+                        <span class="text-gradient">赖聪</span>
+                    </h1>
+                    <h2 class="text-2xl md:text-3xl font-semibold mb-6 text-gray-700">电商产品渲染师 / 3D美术</h2>
+                    <p class="text-lg text-gray-600 mb-8 max-w-lg">
+                        专注于电商产品3D渲染，擅长使用C4D、Blender等工具创建高质量的产品可视化效果。
+                        拥有多年的行业经验，为各类电商平台提供专业的产品渲染服务。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#portfolio" class="px-6 py-3 bg-primary text-white font-medium rounded-lg shadow-lg hover:bg-blue-600 transition-colors">
+                            查看作品集
+                        </a>
+                        <a href="#contact" class="px-6 py-3 border border-primary text-primary font-medium rounded-lg hover:bg-primary hover:text-white transition-colors">
+                            联系我
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center" data-aos="fade-left" data-aos-duration="1000">
+                    <div class="relative w-full max-w-md">
+                        <div class="absolute -top-4 -left-4 w-64 h-64 bg-blue-100 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+                        <div class="absolute -top-8 -right-8 w-64 h-64 bg-purple-100 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+                        <div class="absolute -bottom-8 left-20 w-64 h-64 bg-pink-100 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
+                        <div class="relative bg-white rounded-2xl shadow-custom p-6 overflow-hidden">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="space-y-4">
+                                    <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/3072048583ba4608bf1b4cb0498e9843.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=LN7BcXrnxvLoijcFyDVW9r4WUfA%3D" alt="洗面奶渲染" class="rounded-lg shadow-md">
+                                    <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/cc396bf25bbd44b7837a56b4081ecdeb.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=DvfON8IMtnckUFoqf%2ByMaEVl344%3D" alt="保健品渲染" class="rounded-lg shadow-md">
+                                </div>
+                                <div class="space-y-4 mt-8">
+                                    <img src="https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/ec20503d375f4cf3ad95fcb14f2f5339.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=Gd9r04yCgVfNr5ZuIL4x77LEIbI%3D" alt="保温杯渲染" class="rounded-lg shadow-md">
+                                    <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/9f33a542318e4721affaf451df98515d.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=x4vWu89ewxVZ73vcwj57%2BqWjkK0%3D" alt="洗衣机渲染" class="rounded-lg shadow-md">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-20 px-6 md:px-12 bg-white">
+        <div class="container mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">我的作品集</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    精选电商产品渲染作品展示，涵盖美妆、家电、日用品等多个领域。
+                    点击作品可查看详情。
+                </p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center mb-12" data-aos="fade-up" data-aos-delay="100">
+                <button class="filter-btn active m-2 px-6 py-2 bg-gray-100 text-gray-800 rounded-full hover:bg-primary hover:text-white transition-colors" data-filter="all">
+                    全部作品
+                </button>
+                <button class="filter-btn m-2 px-6 py-2 bg-gray-100 text-gray-800 rounded-full hover:bg-primary hover:text-white transition-colors" data-filter="beauty">
+                    美妆个护
+                </button>
+                <button class="filter-btn m-2 px-6 py-2 bg-gray-100 text-gray-800 rounded-full hover:bg-primary hover:text-white transition-colors" data-filter="appliance">
+                    家电产品
+                </button>
+                <button class="filter-btn m-2 px-6 py-2 bg-gray-100 text-gray-800 rounded-full hover:bg-primary hover:text-white transition-colors" data-filter="daily">
+                    日用品
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="portfolio-item group" data-category="beauty" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden rounded-xl shadow-custom">
+                        <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/3072048583ba4608bf1b4cb0498e9843.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=LN7BcXrnxvLoijcFyDVW9r4WUfA%3D" alt="HYDRACLEANSER洗面奶" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 portfolio-overlay flex flex-col justify-end p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">HYDRACLEANSER洗面奶</h3>
+                            <p class="text-white opacity-90 mb-4">美妆产品渲染，展示产品质感与清洁效果</p>
+                            <button class="view-details px-4 py-2 bg-white text-primary rounded-lg hover:bg-gray-100 transition-colors" data-id="1">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item group" data-category="appliance" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative overflow-hidden rounded-xl shadow-custom">
+                        <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/9f33a542318e4721affaf451df98515d.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=x4vWu89ewxVZ73vcwj57%2BqWjkK0%3D" alt="LG洗衣机" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 portfolio-overlay flex flex-col justify-end p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">LG洗衣机</h3>
+                            <p class="text-white opacity-90 mb-4">家电产品渲染，展现现代家居生活场景</p>
+                            <button class="view-details px-4 py-2 bg-white text-primary rounded-lg hover:bg-gray-100 transition-colors" data-id="2">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item group" data-category="daily" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative overflow-hidden rounded-xl shadow-custom">
+                        <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/cc396bf25bbd44b7837a56b4081ecdeb.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=DvfON8IMtnckUFoqf%2ByMaEVl344%3D" alt="保健品" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 portfolio-overlay flex flex-col justify-end p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">保健品渲染</h3>
+                            <p class="text-white opacity-90 mb-4">保健品产品渲染，突出产品纯净与科技感</p>
+                            <button class="view-details px-4 py-2 bg-white text-primary rounded-lg hover:bg-gray-100 transition-colors" data-id="3">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item group" data-category="daily" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden rounded-xl shadow-custom">
+                        <img src="https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/ec20503d375f4cf3ad95fcb14f2f5339.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=Gd9r04yCgVfNr5ZuIL4x77LEIbI%3D" alt="保温杯分层渲染" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 portfolio-overlay flex flex-col justify-end p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">保温杯分层渲染</h3>
+                            <p class="text-white opacity-90 mb-4">产品结构分层展示，突出保温技术特点</p>
+                            <button class="view-details px-4 py-2 bg-white text-primary rounded-lg hover:bg-gray-100 transition-colors" data-id="4">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item group" data-category="daily" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative overflow-hidden rounded-xl shadow-custom">
+                        <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/8f4157cf6c8346609837053667c41e6b.jpg~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=hSWqYslnti9Wos2dSBLdMgWTXn8%3D" alt="宠物自动喂食器" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 portfolio-overlay flex flex-col justify-end p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">宠物自动喂食器</h3>
+                            <p class="text-white opacity-90 mb-4">宠物用品渲染，展示智能喂食功能</p>
+                            <button class="view-details px-4 py-2 bg-white text-primary rounded-lg hover:bg-gray-100 transition-colors" data-id="5">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item group" data-category="beauty" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative overflow-hidden rounded-xl shadow-custom">
+                        <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/94be79c36d43491fa19ae8154ecc9399.jpg~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=R6%2BJyfX0oYY19xYcO8bzs1Xqw0M%3D" alt="防脱洗发水" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 portfolio-overlay flex flex-col justify-end p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">防脱洗发水</h3>
+                            <p class="text-white opacity-90 mb-4">洗护产品渲染，突出天然成分与功效</p>
+                            <button class="view-details px-4 py-2 bg-white text-primary rounded-lg hover:bg-gray-100 transition-colors" data-id="6">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item group" data-category="appliance" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden rounded-xl shadow-custom">
+                        <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/0cb148e4501146b7a0b37586feb9edeb.jpg~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=rRddPTd7jRmnQiyS0DVfNKK4bus%3D" alt="极米投影仪" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 portfolio-overlay flex flex-col justify-end p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">极米投影仪</h3>
+                            <p class="text-white opacity-90 mb-4">电子产品渲染，展现科技感与高端品质</p>
+                            <button class="view-details px-4 py-2 bg-white text-primary rounded-lg hover:bg-gray-100 transition-colors" data-id="7">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item group" data-category="beauty" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative overflow-hidden rounded-xl shadow-custom">
+                        <img src="https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/4a102171628c4e50a7a98ece32c6d0b3.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=bfjcCYv0mvp2vsIjB2obTn11tzI%3D" alt="美妆KV 618" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 portfolio-overlay flex flex-col justify-end p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">美妆KV 618</h3>
+                            <p class="text-white opacity-90 mb-4">美妆产品组合渲染，618促销主题</p>
+                            <button class="view-details px-4 py-2 bg-white text-primary rounded-lg hover:bg-gray-100 transition-colors" data-id="8">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item group" data-category="beauty" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative overflow-hidden rounded-xl shadow-custom">
+                        <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/faae771584584908a4effa8200b3cc54.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=Tx4t1%2BXneod7cCFoSAGVIDGXJ2w%3D" alt="美妆分子" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 portfolio-overlay flex flex-col justify-end p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">美妆分子</h3>
+                            <p class="text-white opacity-90 mb-4">美妆成分可视化渲染，突出产品科技感</p>
+                            <button class="view-details px-4 py-2 bg-white text-primary rounded-lg hover:bg-gray-100 transition-colors" data-id="9">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item group" data-category="appliance" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden rounded-xl shadow-custom">
+                        <img src="https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/d960b346fbdb4a2dad121e34f4aca3b4.jpg~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=TTUi%2BM6at8HOAzALRKBWrofEqZA%3D" alt="热水壶主图" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 portfolio-overlay flex flex-col justify-end p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">热水壶主图</h3>
+                            <p class="text-white opacity-90 mb-4">厨房小家电渲染，展示产品功能与设计</p>
+                            <button class="view-details px-4 py-2 bg-white text-primary rounded-lg hover:bg-gray-100 transition-colors" data-id="10">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item group" data-category="appliance" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative overflow-hidden rounded-xl shadow-custom">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1999&auto=format&fit=crop" alt="智能手表概念渲染" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 portfolio-overlay flex flex-col justify-end p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">智能手表概念渲染</h3>
+                            <p class="text-white opacity-90 mb-4">穿戴设备渲染，体现金属质感与屏幕细节</p>
+                            <button class="view-details px-4 py-2 bg-white text-primary rounded-lg hover:bg-gray-100 transition-colors" data-id="11">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item group" data-category="beauty" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative overflow-hidden rounded-xl shadow-custom">
+                        <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=2004&auto=format&fit=crop" alt="高端香水瓶" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 portfolio-overlay flex flex-col justify-end p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">高端香水瓶设计</h3>
+                            <p class="text-white opacity-90 mb-4">玻璃材质渲染，焦散与光线折射研究</p>
+                            <button class="view-details px-4 py-2 bg-white text-primary rounded-lg hover:bg-gray-100 transition-colors" data-id="12">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="resume" class="py-20 px-6 md:px-12 bg-gray-50">
+        <div class="container mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">个人简历</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    我的专业技能、工作经历和教育背景。
+                    点击下载完整简历。
+                </p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-1/3">
+                    <div class="bg-white rounded-xl shadow-custom p-8 mb-8" data-aos="fade-right">
+                        <h3 class="text-2xl font-bold mb-6 flex items-center">
+                            <i class="fa fa-user-circle text-primary mr-3"></i>
+                            基本资料
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <span class="text-gray-500 w-24">姓名:</span>
+                                <span class="font-medium">赖聪</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-gray-500 w-24">年龄:</span>
+                                <span class="font-medium">29岁</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-gray-500 w-24">邮箱:</span>
+                                <span class="font-medium">715539088@qq.com</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-gray-500 w-24">电话:</span>
+                                <span class="font-medium">18688201496</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-gray-500 w-24">所在地:</span>
+                                <span class="font-medium">厦门</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-gray-500 w-24">毕业院校:</span>
+                                <span class="font-medium">福州黎明职业技术学院</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-gray-500 w-24">专业:</span>
+                                <span class="font-medium">建筑工程专业</span>
+                            </li>
+                        </ul>
+                        <div class="mt-8">
+                            <a href="#" class="inline-flex items-center px-6 py-3 bg-primary text-white font-medium rounded-lg shadow-lg hover:bg-blue-600 transition-colors">
+                                <i class="fa fa-download mr-2"></i>
+                                下载简历
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-custom p-8" data-aos="fade-right" data-aos-delay="100">
+                        <h3 class="text-2xl font-bold mb-6 flex items-center">
+                            <i class="fa fa-code text-primary mr-3"></i>
+                            技能掌握
+                        </h3>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">3DMAX / C4D / Blender</span>
+                                    <span>95%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 0%;" data-width="95%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">Photoshop / Substance Painter</span>
+                                    <span>90%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 0%;" data-width="90%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">UE5 场景搭建</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 0%;" data-width="85%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">Gaea / SpeedTree</span>
+                                    <span>80%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 0%;" data-width="80%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">Ae / Davinci Resolve</span>
+                                    <span>75%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 0%;" data-width="75%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">AI辅助设计 (SD / MJ)</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 0%;" data-width="85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-2/3">
+                    <div class="bg-white rounded-xl shadow-custom p-8 mb-8" data-aos="fade-left">
+                        <h3 class="text-2xl font-bold mb-6 flex items-center">
+                            <i class="fa fa-bullseye text-primary mr-3"></i>
+                            求职意向
+                        </h3>
+                        <p class="text-gray-700">3D美术</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-custom p-8 mb-8" data-aos="fade-left" data-aos-delay="100">
+                        <h3 class="text-2xl font-bold mb-6 flex items-center">
+                            <i class="fa fa-graduation-cap text-primary mr-3"></i>
+                            教育背景
+                        </h3>
+                        <div class="space-y-8">
+                            <div class="relative pl-8 pb-8 border-l-2 border-gray-200 last:pb-0">
+                                <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-primary"></div>
+                                <div class="mb-2">
+                                    <span class="text-sm text-gray-500">2014.09-2017.06</span>
+                                </div>
+                                <h4 class="text-xl font-semibold mb-1">福州黎明职业技术学院</h4>
+                                <p class="text-gray-600">建筑工程专业</p>
+                            </div>
+                            <div class="relative pl-8 pb-8 border-l-2 border-gray-200 last:pb-0">
+                                <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-primary"></div>
+                                <div class="mb-2">
+                                    <span class="text-sm text-gray-500">2016.09-2018.09</span>
+                                </div>
+                                <h4 class="text-xl font-semibold mb-1">参军入伍，中国人民解放军空军</h4>
+                                <p class="text-gray-600">期间负责对接军地项目的进度对接，主要负责所属单位兵棋系统的进度跟踪，对分包人员进行统一管理，定期汇总项目进度并汇报</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-custom p-8" data-aos="fade-left" data-aos-delay="200">
+                        <h3 class="text-2xl font-bold mb-6 flex items-center">
+                            <i class="fa fa-briefcase text-primary mr-3"></i>
+                            工作经历
+                        </h3>
+                        <div class="space-y-8">
+                            <div class="relative pl-8 pb-8 border-l-2 border-gray-200 last:pb-0">
+                                <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-primary"></div>
+                                <div class="mb-2">
+                                    <span class="text-sm text-gray-500">2018.09-2020.12</span>
+                                </div>
+                                <h4 class="text-xl font-semibold mb-1">厦门知本家科技有限公司</h4>
+                                <p class="text-gray-500 mb-3">Unity场景/3DMAX建模</p>
+                                <ul class="list-disc list-inside text-gray-600 space-y-2">
+                                    <li>负责公司私有模型库的搭建及整理；</li>
+                                    <li>管理建模美术人员的工作流程，优化建模人员的工作流程；</li>
+                                    <li>负责对客户的基础软件培训及基础DCC软件的操作培训；</li>
+                                    <li>负责在公司对外的设计展会中进行软件的操作讲解及客户反馈的问题跟踪。</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="relative pl-8 pb-8 border-l-2 border-gray-200 last:pb-0">
+                                <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-primary"></div>
+                                <div class="mb-2">
+                                    <span class="text-sm text-gray-500">2020.12-2022.01</span>
+                                </div>
+                                <h4 class="text-xl font-semibold mb-1">厦门宅视界科技有限公司</h4>
+                                <p class="text-gray-500 mb-3">UE4美术组长</p>
+                                <ul class="list-disc list-inside text-gray-600 space-y-2">
+                                    <li>制作客户所需的定制化场景，完成场景内的基础交互；</li>
+                                    <li>制作App中所需的Niagara粒子效果，增加产品渲染的氛围感；</li>
+                                    <li>负责收集整理公司私有模型库，对模型和贴图进行优化，方便后续导入虚幻引擎中使用；</li>
+                                    <li>负责外包的美术审核；</li>
+                                    <li>制作公司对外的宣传物料（室内场景漫游、地产城市漫游）；</li>
+                                    <li>拓展潜在的客户，保持对意向客户的深度沟通；</li>
+                                    <li>为客户提供对应的产品培训，解决客户在使用软件中遇到的问题；</li>
+                                    <li>负责对外展会的软件讲解，主要是软件的使用流程及美术资产的自定义导入使用。</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="relative pl-8 pb-8 border-l-2 border-gray-200 last:pb-0">
+                                <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-primary"></div>
+                                <div class="mb-2">
+                                    <span class="text-sm text-gray-500">2022.01-2023.12</span>
+                                </div>
+                                <h4 class="text-xl font-semibold mb-1">厦门优立视觉科技有限公司</h4>
+                                <p class="text-gray-500 mb-3">UE5美术组长</p>
+                                <ul class="list-disc list-inside text-gray-600 space-y-2">
+                                    <li>负责公司客户的定制场景需求，进行建模渲染，管理美术组人员工作推进；</li>
+                                    <li>出差跟进客户在程序部署后的使用情况及软件使用的基础培训；</li>
+                                    <li>配合程序人员开发可视化场景（大疆无人机训练项目、南部战区兵棋演示项目、广西高速可视化数字孪生项目、优立视觉元宇宙在线平台项目、矿区点云可视化项目）；</li>
+                                    <li>负责公司对外外包项目的美术审核。</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="relative pl-8 pb-8 border-l-2 border-gray-200 last:pb-0">
+                                <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-primary"></div>
+                                <div class="mb-2">
+                                    <span class="text-sm text-gray-500">2023.12-至今</span>
+                                </div>
+                                <h4 class="text-xl font-semibold mb-1">厦门石门天承</h4>
+                                <p class="text-gray-500 mb-3">合伙人</p>
+                                <ul class="list-disc list-inside text-gray-600 space-y-2">
+                                    <li>与朋友共同创立石门天承工作室，主要承接数字孪生系统开发及各类场景的设计和漫游；</li>
+                                    <li>负责评估项目所需的美术资源和项目前期的美术资源规范；</li>
+                                    <li>负责客户对接，理解客户所需的场景需求，进行建模渲染；</li>
+                                    <li>拓展政国企可能开展的项目，通过渠道了解项目来源，评估项目落地风险、回款风险；</li>
+                                    <li>对接政府及国企单位的项目负责人，跟进项目后续的可行性及新增需求；</li>
+                                    <li>根据现有客户及自身的客户资源拓展新项目。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 px-6 md:px-12 bg-gradient-to-br from-primary/5 to-accent/5">
+        <div class="container mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">联系我</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    如果您对我的作品感兴趣，或者有任何合作意向，欢迎随时联系我。
+                </p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row gap-12">
+                <div class="md:w-1/2" data-aos="fade-right">
+                    <div class="bg-white rounded-xl shadow-custom p-8 h-full">
+                        <h3 class="text-2xl font-bold mb-6">联系方式</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fa fa-phone text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">电话</h4>
+                                    <p class="text-gray-600">18688201496</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fa fa-envelope text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">邮箱</h4>
+                                    <p class="text-gray-600">715539088@qq.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fa fa-map-marker text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">地址</h4>
+                                    <p class="text-gray-600">福建省厦门市</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-10">
+                            <h4 class="font-semibold mb-4">社交媒体</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition-colors">
+                                    <i class="fa fa-weixin"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition-colors">
+                                    <i class="fa fa-weibo"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition-colors">
+                                    <i class="fa fa-behance"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition-colors">
+                                    <i class="fa fa-artstation"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <div class="bg-white rounded-xl shadow-custom p-8">
+                        <h3 class="text-2xl font-bold mb-6">发送消息</h3>
+                        <form id="contact-form" class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 font-medium mb-2">姓名</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="请输入您的姓名" required>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 font-medium mb-2">邮箱</label>
+                                <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="请输入您的邮箱" required>
+                            </div>
+                            <div>
+                                <label for="subject" class="block text-gray-700 font-medium mb-2">主题</label>
+                                <input type="text" id="subject" name="subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="请输入消息主题" required>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-gray-700 font-medium mb-2">消息</label>
+                                <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="请输入您的消息内容" required></textarea>
+                            </div>
+                            <button type="submit" class="w-full px-6 py-3 bg-primary text-white font-medium rounded-lg shadow-lg hover:bg-blue-600 transition-colors">
+                                发送消息
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-12 px-6 md:px-12">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <a href="#" class="text-2xl font-bold">赖聪<span class="text-primary">.作品集</span></a>
+                    <p class="text-gray-400 mt-2">电商产品渲染师 / 3D美术</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="#home" class="text-gray-400 hover:text-white transition-colors">首页</a>
+                    <a href="#portfolio" class="text-gray-400 hover:text-white transition-colors">作品集</a>
+                    <a href="#resume" class="text-gray-400 hover:text-white transition-colors">简历</a>
+                    <a href="#contact" class="text-gray-400 hover:text-white transition-colors">联系方式</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2025 赖聪. 保留所有权利.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-weixin"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-weibo"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-behance"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-artstation"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="portfolio-modal" class="modal fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="modal-backdrop absolute inset-0 bg-black bg-opacity-75" onclick="closeModal()"></div>
+        <div class="modal-content relative bg-white rounded-xl shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200 transition-colors z-10" onclick="closeModal()">
+                <i class="fa fa-times"></i>
+            </button>
+            <div id="modal-content" class="p-6 md:p-8">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize AOS Animation Library
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+
+            // --- 新增: 自定义光标逻辑 ---
+            const cursorDot = document.createElement('div');
+            cursorDot.classList.add('cursor-dot', 'hidden', 'md:block');
+            document.body.appendChild(cursorDot);
+
+            const cursorOutline = document.createElement('div');
+            cursorOutline.classList.add('cursor-outline', 'hidden', 'md:block'); 
+            document.body.appendChild(cursorOutline);
+
+            window.addEventListener('mousemove', function (e) {
+                const posX = e.clientX;
+                const posY = e.clientY;
+
+                cursorDot.style.left = `${posX}px`;
+                cursorDot.style.top = `${posY}px`;
+
+                // 简单的动画让外圈跟随
+                cursorOutline.animate({
+                    left: `${posX}px`,
+                    top: `${posY}px`
+                }, { duration: 500, fill: "forwards" });
+            });
+
+            const interactiveElements = document.querySelectorAll('a, button, .portfolio-item, input, textarea');
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+                el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+            });
+            // --- 光标逻辑结束 ---
+            
+            // Navbar scroll effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+            
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Close mobile menu when clicking on a link
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+            
+            // Portfolio filter
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active', 'bg-primary', 'text-white'));
+                    filterButtons.forEach(btn => btn.classList.add('bg-gray-100', 'text-gray-800'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active', 'bg-primary', 'text-white');
+                    this.classList.remove('bg-gray-100', 'text-gray-800');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Show/hide portfolio items based on filter
+                    portfolioItems.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Portfolio modal - 使用事件委托，确保新添加的元素也能触发
+            document.querySelector('#portfolio').addEventListener('click', function(e) {
+                if(e.target.classList.contains('view-details')) {
+                    const projectId = e.target.getAttribute('data-id');
+                    openModal(projectId);
+                }
+            });
+            
+            // Skill progress bars animation
+            const skillBars = document.querySelectorAll('.skill-progress');
+            
+            function animateSkillBars() {
+                skillBars.forEach(bar => {
+                    const width = bar.getAttribute('data-width');
+                    bar.style.width = width;
+                });
+            }
+            
+            // Check if skills section is in viewport
+            const skillsSection = document.querySelector('#resume');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateSkillBars();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2 });
+            
+            observer.observe(skillsSection);
+            
+            // Contact form submission
+            const contactForm = document.getElementById('contact-form');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+                
+                // Simulate form submission
+                alert(`感谢您的留言，${name}！\n我会尽快回复您的邮件：${email}`);
+                
+                // Reset form
+                contactForm.reset();
+            });
+        });
+        
+        // Portfolio projects data
+        const projects = [
+            {
+                id: 1,
+                title: "HYDRACLEANSER洗面奶",
+                category: "美妆个护",
+                image: "https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/3072048583ba4608bf1b4cb0498e9843.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=LN7BcXrnxvLoijcFyDVW9r4WUfA%3D",
+                description: "这是一个洗面奶产品的电商渲染作品，通过简洁的实验室风格背景和透明容器的搭配，突出产品的清洁和科技感。使用C4D建模，Octane渲染，Photoshop后期处理。",
+                tools: ["C4D", "Octane Render", "Photoshop"],
+                client: "美妆品牌",
+                date: "2024"
+            },
+            {
+                id: 2,
+                title: "LG洗衣机",
+                category: "家电产品",
+                image: "https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/9f33a542318e4721affaf451df98515d.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=x4vWu89ewxVZ73vcwj57%2BqWjkK0%3D",
+                description: "LG洗衣机的电商产品渲染，通过现代简约的家居环境展示产品的高端质感和融入感。使用3DMAX建模，VRay渲染，注重光影效果和材质表现。",
+                tools: ["3DMAX", "VRay", "Photoshop"],
+                client: "LG家电",
+                date: "2024"
+            },
+            {
+                id: 3,
+                title: "保健品渲染",
+                category: "日用品",
+                image: "https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/cc396bf25bbd44b7837a56b4081ecdeb.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=DvfON8IMtnckUFoqf%2ByMaEVl344%3D",
+                description: "保健品产品渲染，通过蓝色调的背景和气泡效果，营造出产品的纯净和科技感。使用C4D建模，Redshift渲染，注重产品细节和质感表现。",
+                tools: ["C4D", "Redshift", "After Effects"],
+                client: "保健品品牌",
+                date: "2023"
+            },
+            {
+                id: 4,
+                title: "保温杯分层渲染",
+                category: "日用品",
+                image: "https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/ec20503d375f4cf3ad95fcb14f2f5339.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=Gd9r04yCgVfNr5ZuIL4x77LEIbI%3D",
+                description: "保温杯产品的结构分层展示，通过透明材质和内部结构的可视化，突出产品的保温技术特点。使用Blender建模，Cycles渲染，注重产品内部结构的细节表现。",
+                tools: ["Blender", "Cycles", "Substance Painter"],
+                client: "家居用品品牌",
+                date: "2024"
+            },
+            {
+                id: 5,
+                title: "宠物自动喂食器",
+                category: "日用品",
+                image: "https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/8f4157cf6c8346609837053667c41e6b.jpg~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=hSWqYslnti9Wos2dSBLdMgWTXn8%3D",
+                description: "宠物自动喂食器的产品渲染，通过温馨的家居环境和可爱的宠物形象，展示产品的实用性和便利性。使用C4D建模，Octane渲染，注重产品与场景的融合。",
+                tools: ["C4D", "Octane Render", "Photoshop"],
+                client: "宠物用品品牌",
+                date: "2023"
+            },
+            {
+                id: 6,
+                title: "防脱洗发水",
+                category: "美妆个护",
+                image: "https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/94be79c36d43491fa19ae8154ecc9399.jpg~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=R6%2BJyfX0oYY19xYcO8bzs1Xqw0M%3D",
+                description: "防脱洗发水产品渲染，通过木质元素和自然色调，突出产品的天然成分和养发功效。使用C4D建模，Redshift渲染，注重产品质感和自然氛围的营造。",
+                tools: ["C4D", "Redshift", "Substance Painter"],
+                client: "洗护品牌",
+                date: "2024"
+            },
+            {
+                id: 7,
+                title: "极米投影仪",
+                category: "家电产品",
+                image: "https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/0cb148e4501146b7a0b37586feb9edeb.jpg~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=rRddPTd7jRmnQiyS0DVfNKK4bus%3D",
+                description: "极米投影仪的产品渲染，通过深色背景和科技感的光线效果，突出产品的高端品质和科技感。使用3DMAX建模，VRay渲染，注重光影效果和材质表现。",
+                tools: ["3DMAX", "VRay", "After Effects"],
+                client: "极米科技",
+                date: "2023"
+            },
+            {
+                id: 8,
+                title: "美妆KV 618",
+                category: "美妆个护",
+                image: "https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/4a102171628c4e50a7a98ece32c6d0b3.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=bfjcCYv0mvp2vsIjB2obTn11tzI%3D",
+                description: "美妆产品618促销主题KV，通过实验室风格的场景和产品组合展示，突出产品的科技感和专业性。使用C4D建模，Octane渲染，注重产品组合和场景氛围的营造。",
+                tools: ["C4D", "Octane Render", "Photoshop"],
+                client: "美妆品牌",
+                date: "2024"
+            },
+            {
+                id: 9,
+                title: "美妆分子",
+                category: "美妆个护",
+                image: "https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/faae771584584908a4effa8200b3cc54.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=Tx4t1%2BXneod7cCFoSAGVIDGXJ2w%3D",
+                description: "美妆成分可视化渲染，通过分子结构和花卉元素的结合，突出产品的天然成分和科技感。使用C4D建模，Redshift渲染，注重粒子效果和材质表现。",
+                tools: ["C4D", "Redshift", "X-Particles"],
+                client: "美妆品牌",
+                date: "2023"
+            },
+            {
+                id: 10,
+                title: "热水壶主图",
+                category: "家电产品",
+                image: "https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/d960b346fbdb4a2dad121e34f4aca3b4.jpg~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260116224201C9F6DEE6689BCDDC7AA9&rrcfp=8a172a1a&x-expires=1769179322&x-signature=TTUi%2BM6at8HOAzALRKBWrofEqZA%3D",
+                description: "热水壶产品渲染，通过温馨的家居环境和沸腾的水效果，展示产品的功能和设计。使用Blender建模，Cycles渲染，注重流体效果和材质表现。",
+                tools: ["Blender", "Cycles", "Fluid Simulation"],
+                client: "厨房小家电品牌",
+                date: "2024"
+            },
+            {
+                id: 11,
+                title: "智能手表概念渲染",
+                category: "家电产品",
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1999&auto=format&fit=crop",
+                description: "这是一款智能穿戴设备的概念渲染。重点在于表现金属表带的拉丝质感以及OLED屏幕在不同光照环境下的自发光效果。使用C4D建模，Octane渲染。",
+                tools: ["C4D", "Octane", "Photoshop"],
+                client: "个人练习",
+                date: "2025"
+            },
+            {
+                id: 12,
+                title: "高端香水瓶设计",
+                category: "美妆个护",
+                image: "https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=2004&auto=format&fit=crop",
+                description: "专注于透明玻璃材质的高级感表达。通过复杂的布光测试，展示液体的通透感以及玻璃瓶身的折射与焦散效果。",
+                tools: ["Blender", "Cycles", "Lightroom"],
+                client: "香氛品牌",
+                date: "2025"
+            }
+        ];
+        
+        // Open modal function
+        function openModal(projectId) {
+            const project = projects.find(p => p.id == projectId);
+            const modal = document.getElementById('portfolio-modal');
+            const modalContent = document.getElementById('modal-content');
+            
+            if (project) {
+                modalContent.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <img src="${project.image}" alt="${project.title}" class="w-full h-auto rounded-lg shadow-lg">
+                        </div>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold mb-4">${project.title}</h2>
+                            <div class="mb-6">
+                                <span class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mr-2 mb-2">${project.category}</span>
+                                <span class="inline-block px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm font-medium mr-2 mb-2">${project.date}</span>
+                            </div>
+                            <p class="text-gray-700 mb-6">${project.description}</p>
+                            <div class="mb-6">
+                                <h3 class="font-semibold mb-2">使用工具:</h3>
+                                <div class="flex flex-wrap gap-2">
+                                    ${project.tools.map(tool => `
+                                        <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm">${tool}</span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-2">客户:</h3>
+                                <p class="text-gray-700">${project.client}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        // Close modal function
+        function closeModal() {
+            const modal = document.getElementById('portfolio-modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Add animation delay to blobs
+        document.documentElement.style.setProperty('--animate-delay', '0s');
+        document.querySelectorAll('.animation-delay-2000').forEach(el => {
+            el.style.animationDelay = '2s';
+        });
+        document.querySelectorAll('.animation-delay-4000').forEach(el => {
+            el.style.animationDelay = '4s';
+        });
+    </script>
+</body>
+</html>
